@@ -3,7 +3,7 @@ let productsHTML = '';
 products.forEach(element => {
     const {name , image, rating, priceCents} = element;
 
-    const tempHTML = `
+    productsHTML +=  `
         <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -48,13 +48,12 @@ products.forEach(element => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary js-add-to-cart" data-product-name="${name}">
             Add to Cart
           </button>
         </div>
     `;
-
-    productsHTML += tempHTML;
 });
 
 document.querySelector('.js-products-grid').innerHTML=productsHTML;
+
