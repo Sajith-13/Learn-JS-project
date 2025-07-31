@@ -65,7 +65,7 @@ document.querySelectorAll('.js-add-to-cart').forEach(button => {
 
       cartQuantity++;
 
-      document.querySelector('.js-cart-quantity').innerHTML = `${cartQuantity}`;
+      document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
 
       const {productId} = button.dataset;
 
