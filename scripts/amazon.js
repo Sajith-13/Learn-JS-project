@@ -45,7 +45,7 @@ products.forEach(element => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart js-Added-Popup-${id}">
             <img src="images/icons/checkmark.png">
             Added
           </div>
@@ -59,7 +59,11 @@ products.forEach(element => {
 
 document.querySelector('.js-products-grid').innerHTML=productsHTML;
 
-document.querySelectorAll('.js-add-to-cart').forEach(button => {
+document.querySelectorAll('.js-add-to-cart').forEach(
+  
+  button => {
+
+    let AddedPopupTimeOut;
 
     button.addEventListener('click', () => {
 
@@ -89,6 +93,16 @@ document.querySelectorAll('.js-add-to-cart').forEach(button => {
           quantity : quantityChosenNumber
         });
       }
+
+      document.querySelector(`.js-Added-Popup-${productId}`).classList.add('added-to-cart-visible');
+
+      if (AddedPopupTimeOut) {
+        clearTimeout(AddedPopupTimeOut)
+      }
+
+      AddedPopupTimeOut = setTimeout(() => {
+        document.querySelector(`.js-Added-Popup-${productId}`).classList.remove('added-to-cart-visible')
+      }, 2000);
       
       console.log(cart);
     
