@@ -656,5 +656,50 @@ const products = [
       "apparel",
       "mens"
     ]
+  },
+  {
+    id: "bbb69fe8-8bbf-4cc3-bc9B-a6ai230506d8f",
+    image: "images/products/backpack.jpg",
+    name: "Back to School Black Heavy Duty Backpack",
+    rating: {
+      stars: 5,
+      count: 3333
+    },
+    priceCents: 6969,
+    keywords: [
+      "School",
+      "Backpack",
+      "Black Bag"
+    ]
+  },
+  {
+    id: "cdc420e8-8Hif-4ckk3-lm9B-a6opkq2006d8f",
+    image: "images/products/umbrella.jpg",
+    name: "Waterproof Umbrella",
+    rating: {
+      stars: 0,
+      count: 600
+    },
+    priceCents: 47899,
+    keywords: [
+      "rain",
+      "Umbrella",
+      "water proof"
+    ]
+  },
+  {
+    id: "B1e@(#-Chad-Bankai-a6opkq2006d8f",
+    image: "images/products/Bleach-quincy-Necklace.webp",
+    name: "Bleach quincy Necklace",
+    rating: {
+      stars: 5,
+      count: 9000
+    },
+    priceCents: 547899,
+    keywords: [
+      "Bleach",
+      "Quincy",
+      "NeckLace"
+    ]
   }
 ];
