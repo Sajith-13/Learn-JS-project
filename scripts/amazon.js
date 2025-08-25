@@ -1,4 +1,4 @@
-import { cart } from '../data/cart.js';
+import { cart , addItemsToCart } from '../data/cart.js';
 import { products } from '../data/products.js';
 
 let productsHTML = '';
@@ -60,6 +60,26 @@ products.forEach(element => {
     `;
 });
 
+function setCartQuantityComponent(addedQuantity) {
+
+  cartQuantity += addedQuantity;
+  document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+  
+}
+
+function Addedpopup( productId, AddedPopupTimeOut) {
+
+  document.querySelector(`.js-Added-Popup-${productId}`).classList.add('added-to-cart-visible');
+
+  if (AddedPopupTimeOut) {
+    clearTimeout(AddedPopupTimeOut)
+  }
+  AddedPopupTimeOut = setTimeout(() => {
+    document.querySelector(`.js-Added-Popup-${productId}`).classList.remove('added-to-cart-visible');
+  }, 2000);
+
+}
+
 document.querySelector('.js-products-grid').innerHTML=productsHTML;
 
 document.querySelectorAll('.js-add-to-cart').forEach(
@@ -72,40 +92,15 @@ document.querySelectorAll('.js-add-to-cart').forEach(
 
       const {productId} = button.dataset;
 
-      const quantityChosenString = document.querySelector(`.js-quantity-selctor-${productId}`).value
+      const quantityChosenString = document.querySelector(`.js-quantity-selctor-${productId}`).value;
 
-      quantityChosenNumber = +quantityChosenString;
+      const quantityChosenNumber = +quantityChosenString;
 
-      cartQuantity += quantityChosenNumber;
+      setCartQuantityComponent(quantityChosenNumber);
 
-      document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+      addItemsToCart(productId , quantityChosenNumber);
 
-      let matchingItem;
-      
-      cart.forEach(item => {
-        if (productId === item.productId) {
-          matchingItem=item;
-        }
-      });
-
-      if (matchingItem) {
-        matchingItem.quantity += quantityChosenNumber;
-      } else {
-        cart.push({
-          productId,
-          quantity : quantityChosenNumber
-        });
-      }
-
-      document.querySelector(`.js-Added-Popup-${productId}`).classList.add('added-to-cart-visible');
-
-      if (AddedPopupTimeOut) {
-        clearTimeout(AddedPopupTimeOut)
-      }
-
-      AddedPopupTimeOut = setTimeout(() => {
-        document.querySelector(`.js-Added-Popup-${productId}`).classList.remove('added-to-cart-visible')
-      }, 2000);
+      Addedpopup( productId, AddedPopupTimeOut);
       
       console.log(cart);
     
