@@ -1,5 +1,6 @@
 import { cart , addItemsToCart } from '../data/cart.js';
 import { products } from '../data/products.js';
+import { formatcurrency } from './utils/Money.js';
 
 let productsHTML = '';
 
@@ -28,7 +29,7 @@ products.forEach(element => {
           </div>
 
           <div class="product-price">
-            $${(priceCents/100).toFixed(2)}
+            $${formatcurrency(priceCents)}
           </div>
 
           <div class="product-quantity-container">
