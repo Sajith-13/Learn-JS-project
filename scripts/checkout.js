@@ -1,6 +1,6 @@
 import { cart , removeItemsfromCart , findCartQuantity} from '../data/cart.js';
-import { products } from '../data/products.js';
 import { formatcurrency } from './utils/Money.js';
+import { findMatchingProduct } from './utils/findMatching.js';
 
 let cartSummeryHTML ='';
 
@@ -8,13 +8,7 @@ cart.forEach(cartItem => {
 
     const { productId , quantity} =  cartItem;
 
-    let matchingProduct;
-
-    products.forEach(product => {
-        if (product.id === productId) {
-            matchingProduct = product;
-        }
-    });
+    let matchingProduct = findMatchingProduct(productId);
 
     const { image , name , priceCents } = matchingProduct;
 
@@ -39,7 +33,7 @@ cart.forEach(cartItem => {
                 <span>
                 Quantity: <span class="quantity-label">${quantity}</span>
                 </span>
-                <span class="update-quantity-link link-primary">
+                <span class="update-quantity-link link-primary js-update-quantity-link" data-product-id="${productId}">
                 Update
                 </span>
                 <span class="delete-quantity-link link-primary js-delete-quantity-link" data-product-id="${productId}">
@@ -111,7 +105,7 @@ document.querySelectorAll('.js-delete-quantity-link').forEach(button => {
     
     button.addEventListener('click', () => {
         
-        const { productId , quantity } = button.dataset;
+        const { productId } = button.dataset;
 
         removeItemsfromCart(productId);
         

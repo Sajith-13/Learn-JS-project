@@ -1,3 +1,5 @@
+import { findMatchingItem } from "../scripts/utils/findMatching.js";
+
 export const cart = JSON.parse(localStorage.getItem('cart')) || [{
   productId : 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
   quantity : 3
@@ -28,13 +30,7 @@ export function findCartQuantity(){
 
 export function addItemsToCart(productId , quantity) {
 
-  let matchingItem;
-
-  cart.forEach(item => {
-    if (productId === item.productId) {
-      matchingItem=item;
-    }
-  });
+  let matchingItem = findMatchingItem(productId);
 
   if (matchingItem) {
     matchingItem.quantity += quantity;
