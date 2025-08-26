@@ -1,16 +1,10 @@
-import { cart , addItemsToCart } from '../data/cart.js';
+import { cart , addItemsToCart , findCartQuantity } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatcurrency } from './utils/Money.js';
 
 let productsHTML = '';
 
-let cartQuantity = 0;
-
-cart.forEach( element => {
-
-  cartQuantity += element.quantity;
-
-});
+let cartQuantity = findCartQuantity();
 
 products.forEach(element => {
     const {name , image, rating, priceCents, id} = element;

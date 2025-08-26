@@ -1,7 +1,6 @@
-import { cart , removeItemsfromCart} from '../data/cart.js';
+import { cart , removeItemsfromCart , findCartQuantity} from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatcurrency } from './utils/Money.js';
-
 
 let cartSummeryHTML ='';
 
@@ -98,15 +97,25 @@ cart.forEach(cartItem => {
     `;
 });
 
+function setCheckOutComponent(){
+
+    document.querySelector('.js-checkout-quantity').innerHTML = `${findCartQuantity()} items`
+
+}
+
+setCheckOutComponent();
+
 document.querySelector('.js-order-summary').innerHTML = cartSummeryHTML;
 
 document.querySelectorAll('.js-delete-quantity-link').forEach(button => {
     
     button.addEventListener('click', () => {
         
-        const { productId } = button.dataset;
-        
+        const { productId , quantity } = button.dataset;
+
         removeItemsfromCart(productId);
+        
+        setCheckOutComponent();
 
         document.querySelector(`.js-cart-item-container-id-${productId}`).remove();
 

@@ -13,6 +13,19 @@ function addToLocalStorage() {
 
 }
 
+export function findCartQuantity(){
+
+  let cartQuantity = 0;
+  
+  cart.forEach( element => {
+
+    cartQuantity += element.quantity;
+  
+  });
+
+  return cartQuantity;
+}
+
 export function addItemsToCart(productId , quantity) {
 
   let matchingItem;
