@@ -6,6 +6,12 @@ let productsHTML = '';
 
 let cartQuantity = 0;
 
+cart.forEach( element => {
+
+  cartQuantity += element.quantity;
+
+});
+
 products.forEach(element => {
     const {name , image, rating, priceCents, id} = element;
 
@@ -61,7 +67,7 @@ products.forEach(element => {
     `;
 });
 
-function setCartQuantityComponent(addedQuantity) {
+function setCartQuantityComponent(addedQuantity=0) {
 
   cartQuantity += addedQuantity;
   document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
@@ -80,6 +86,8 @@ function Addedpopup( productId, AddedPopupTimeOut) {
   }, 2000);
 
 }
+
+setCartQuantityComponent();
 
 document.querySelector('.js-products-grid').innerHTML=productsHTML;
 
