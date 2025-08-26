@@ -27,3 +27,13 @@ export function addItemsToCart(productId , quantity) {
   }
 
 }
+
+export function removeItemsfromCart(productId ) {
+  cart.forEach((element,index) => {
+    if(element.productId === productId) {
+      
+      cart.splice( index, 1)
+      
+    }
+  });
+}
