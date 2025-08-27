@@ -57,3 +57,12 @@ export function removeItemsfromCart(productId ) {
   addToLocalStorage()
 
 }
+
+export function updateQuantity(productId, newQuantity) {
+
+  const matchingItem = findMatchingItem(productId)
+
+  matchingItem.quantity = newQuantity;
+
+  addToLocalStorage();
+}

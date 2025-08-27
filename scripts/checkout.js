@@ -1,4 +1,4 @@
-import { cart , removeItemsfromCart , findCartQuantity} from '../data/cart.js';
+import { cart , removeItemsfromCart , findCartQuantity , updateQuantity} from '../data/cart.js';
 import { formatcurrency } from './utils/Money.js';
 import { findMatchingProduct } from './utils/findMatching.js';
 
@@ -8,7 +8,7 @@ cart.forEach(cartItem => {
 
     const { productId , quantity} =  cartItem;
 
-    let matchingProduct = findMatchingProduct(productId);
+    const matchingProduct = findMatchingProduct(productId);
 
     const { image , name , priceCents } = matchingProduct;
 
@@ -31,10 +31,14 @@ cart.forEach(cartItem => {
             </div>
             <div class="product-quantity">
                 <span>
-                Quantity: <span class="quantity-label">${quantity}</span>
+                Quantity: <span class="quantity-label js-quantity-label-${productId}">${quantity}</span>
                 </span>
-                <span class="update-quantity-link link-primary js-update-quantity-link" data-product-id="${productId}">
+                <span class="update-quantity-link link-primary js-update-quantity-link js-update-quantity-${productId}" data-product-id="${productId}">
                 Update
+                </span>
+                <input class='quantity-input js-quantity-input js-quantity-input-${productId}' data-product-id="${productId}">
+                <span class='save-quantity-link link-primary js-save-quantity-link js-save-quantity-${productId}' data-product-id="${productId}">
+                save
                 </span>
                 <span class="delete-quantity-link link-primary js-delete-quantity-link" data-product-id="${productId}">
                 Delete
@@ -97,6 +101,31 @@ function setCheckOutComponent(){
 
 }
 
+function handleSaveButton(button){
+
+    const { productId } = button.dataset;
+
+    const newQuantity = document.querySelector(`.js-quantity-input-${productId}`).value;
+
+    if((+newQuantity >= 0) & (+newQuantity <= 1000)) {
+            
+        updateQuantity(productId, +newQuantity);
+        
+        document.querySelector(`.js-quantity-label-${productId}`).innerHTML = +newQuantity;
+
+        document.querySelector(`.js-cart-item-container-id-${productId}`).classList.remove('is-editing-quantity');
+
+        setCheckOutComponent();
+
+        return;
+    }
+
+    alert("Quantity can not be less than 0 or more that 1000");
+    
+    document.querySelector(`.js-quantity-input-${productId}`).value = "";
+
+}
+
 setCheckOutComponent();
 
 document.querySelector('.js-order-summary').innerHTML = cartSummeryHTML;
@@ -117,4 +146,36 @@ document.querySelectorAll('.js-delete-quantity-link').forEach(button => {
 
 });
 
+document.querySelectorAll('.js-update-quantity-link').forEach(button => {
+    
+    button.addEventListener('click', () =>{
 
+        const { productId } = button.dataset;
+
+        document.querySelector(`.js-cart-item-container-id-${productId}`).classList.add('is-editing-quantity');
+        
+    })
+});
+
+document.querySelectorAll('.js-save-quantity-link').forEach(button => {
+
+    button.addEventListener('click', () =>{
+
+        handleSaveButton(button);
+
+    })
+
+});
+
+document.querySelectorAll('.js-quantity-input').forEach(input => {
+
+    input.addEventListener('keydown', event =>{
+        
+        if(event.key === 'Enter') {
+
+            handleSaveButton(input);
+
+        }
+
+    });
+})
