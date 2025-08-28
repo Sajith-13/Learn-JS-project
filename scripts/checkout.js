@@ -1,21 +1,38 @@
 import { cart , removeItemsfromCart , findCartQuantity , updateQuantity} from '../data/cart.js';
 import { formatcurrency } from './utils/Money.js';
 import { findMatchingProduct } from './utils/findMatching.js';
+import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
+import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+import { deliveryOptions } from '../data/deliveryOptions.js';
+
+hello();
 
 let cartSummeryHTML ='';
 
 cart.forEach(cartItem => {
 
-    const { productId , quantity} =  cartItem;
+    const { productId , quantity , deliveryOptionsId} =  cartItem;
 
     const matchingProduct = findMatchingProduct(productId);
 
     const { image , name , priceCents } = matchingProduct;
 
+    let deliveryOption
+
+    deliveryOptions.forEach(option => {
+        if (option.id === deliveryOptionsId){
+            deliveryOption = option;
+        }
+    })
+
+    const todaysDay = dayjs();
+
+    const delivaryDay = todaysDay.add(deliveryOption.deliveryDays,'days').format('dddd, MMMM D');
+
     cartSummeryHTML += `
     <div class="cart-item-container js-cart-item-container-id-${productId}" >
         <div class="delivery-date">
-            Delivery date: Tuesday, June 21
+            Delivery date: ${delivaryDay}
         </div>
 
         <div class="cart-item-details-grid">
@@ -50,50 +67,42 @@ cart.forEach(cartItem => {
             <div class="delivery-options-title">
                 Choose a delivery option:
             </div>
-            <div class="delivery-option">
-                <input type="radio" checked
-                class="delivery-option-input"
-                name="delivery-option-${productId}">
-                <div>
-                <div class="delivery-option-date">
-                    Tuesday, June 21
-                </div>
-                <div class="delivery-option-price">
-                    FREE Shipping
-                </div>
-                </div>
-            </div>
-            <div class="delivery-option">
-                <input type="radio"
-                class="delivery-option-input"
-                name="delivery-option-${productId}">
-                <div>
-                <div class="delivery-option-date">
-                    Wednesday, June 15
-                </div>
-                <div class="delivery-option-price">
-                    $4.99 - Shipping
-                </div>
-                </div>
-            </div>
-            <div class="delivery-option">
-                <input type="radio"
-                class="delivery-option-input"
-                name="delivery-option-${productId}">
-                <div>
-                <div class="delivery-option-date">
-                    Monday, June 13
-                </div>
-                <div class="delivery-option-price">
-                    $9.99 - Shipping
-                </div>
-                </div>
-            </div>
+            ${deliveryOptionsHTML(cartItem)}
             </div>
         </div>
         </div>
     `;
 });
+
+function deliveryOptionsHTML(cartItem){
+
+    let deliveryHTML = '';
+
+    const todaysDay = dayjs();
+
+    deliveryOptions.forEach(deliveryOption => {
+
+        const delivaryPrice = (deliveryOption.priceCents === 0) ? 'FREE' : `$${formatcurrency(deliveryOption.priceCents)}` ;
+
+        const delivaryDay = todaysDay.add(deliveryOption.deliveryDays,'days').format('dddd, MMMM D');
+
+        const isChecked = (deliveryOption.id === cartItem.deliveryOptionsId) 
+        
+        deliveryHTML += `<div class="delivery-option">
+            <input type="radio" ${isChecked ? 'checked' : ''}  class="delivery-option-input" name="delivery-option-${cartItem.productId}">
+            <div>
+                <div class="delivery-option-date">
+                    ${delivaryDay}
+                </div>
+                <div class="delivery-option-price">
+                    ${delivaryPrice} - Shipping
+                </div>
+            </div>
+        </div>`;
+    });
+
+    return deliveryHTML;
+}
 
 function setCheckOutComponent(){
 
