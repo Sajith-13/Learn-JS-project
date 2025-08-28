@@ -1,6 +1,6 @@
 import { cart , removeItemsfromCart , findCartQuantity , updateQuantity , updatedeliveryOption} from '../../data/cart.js';
 import { formatcurrency } from '../utils/Money.js';
-import { findMatchingProduct } from '../utils/findMatching.js';
+import { findMatchingProduct ,findMatchingDeliveryOption } from '../utils/findMatching.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions } from '../../data/deliveryOptions.js';
@@ -19,13 +19,7 @@ export function renderOrderSummary() {
 
         const { image , name , priceCents } = matchingProduct;
 
-        let deliveryOption;
-
-        deliveryOptions.forEach(option => {
-            if (option.id === deliveryOptionsId){
-                deliveryOption = option;
-            }
-        })
+        const deliveryOption = findMatchingDeliveryOption(deliveryOptionsId);
 
         const todaysDay = dayjs();
 
