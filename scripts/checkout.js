@@ -1,4 +1,4 @@
-import { cart , removeItemsfromCart , findCartQuantity , updateQuantity} from '../data/cart.js';
+import { cart , removeItemsfromCart , findCartQuantity , updateQuantity , updatedeliveryOption} from '../data/cart.js';
 import { formatcurrency } from './utils/Money.js';
 import { findMatchingProduct } from './utils/findMatching.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
@@ -17,7 +17,7 @@ cart.forEach(cartItem => {
 
     const { image , name , priceCents } = matchingProduct;
 
-    let deliveryOption
+    let deliveryOption;
 
     deliveryOptions.forEach(option => {
         if (option.id === deliveryOptionsId){
@@ -88,7 +88,7 @@ function deliveryOptionsHTML(cartItem){
 
         const isChecked = (deliveryOption.id === cartItem.deliveryOptionsId) 
         
-        deliveryHTML += `<div class="delivery-option">
+        deliveryHTML += `<div class="delivery-option js-delivery-option" data-product-id="${cartItem.productId}" data-delivery-options-id="${deliveryOption.id}">
             <input type="radio" ${isChecked ? 'checked' : ''}  class="delivery-option-input" name="delivery-option-${cartItem.productId}">
             <div>
                 <div class="delivery-option-date">
@@ -187,4 +187,14 @@ document.querySelectorAll('.js-quantity-input').forEach(input => {
         }
 
     });
+})
+
+document.querySelectorAll('.js-delivery-option').forEach(element => {
+
+    element.addEventListener('click' , () => {
+
+        const { productId , deliveryOptionsId } =element.dataset;
+
+        updatedeliveryOption(productId, deliveryOptionsId);
+    })
 })

@@ -68,3 +68,12 @@ export function updateQuantity(productId, newQuantity) {
 
   addToLocalStorage();
 }
+
+export function updatedeliveryOption(productId, deliveryOptionsId) {
+
+  const matchingItem = findMatchingItem(productId);
+
+  matchingItem.deliveryOptionsId = deliveryOptionsId;
+
+  addToLocalStorage();
+}
