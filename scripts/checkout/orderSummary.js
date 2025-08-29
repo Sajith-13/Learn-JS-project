@@ -1,11 +1,10 @@
 import { cart , removeItemsfromCart , findCartQuantity , updateQuantity , updatedeliveryOption} from '../../data/cart.js';
 import { formatcurrency } from '../utils/Money.js';
 import { findMatchingProduct ,findMatchingDeliveryOption } from '../utils/findMatching.js';
-import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions } from '../../data/deliveryOptions.js';
+import { renderPaymentSummary } from './paymentSummery.js';
 
-hello();
 
 export function renderOrderSummary() {
 
@@ -149,6 +148,8 @@ export function renderOrderSummary() {
 
             document.querySelector(`.js-cart-item-container-id-${productId}`).remove();
 
+            renderPaymentSummary();
+
         });
 
     });
@@ -195,6 +196,7 @@ export function renderOrderSummary() {
 
             updatedeliveryOption(productId, deliveryOptionsId);
             renderOrderSummary();
+            renderPaymentSummary();
         })
     })
 }
