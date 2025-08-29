@@ -1,9 +1,9 @@
-import { cart , removeItemsfromCart , findCartQuantity , updateQuantity , updatedeliveryOption} from '../../data/cart.js';
+import { cart , removeItemsfromCart , updateQuantity , updatedeliveryOption} from '../../data/cart.js';
 import { formatcurrency } from '../utils/Money.js';
 import { findMatchingProduct ,findMatchingDeliveryOption } from '../utils/findMatching.js';
-import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { deliveryOptions } from '../../data/deliveryOptions.js';
+import { deliveryOptions , calculateDelivaryDate } from '../../data/deliveryOptions.js';
 import { renderPaymentSummary } from './paymentSummery.js';
+import { renderCheckoutHeader } from './checkoutHeader.js';
 
 
 export function renderOrderSummary() {
@@ -20,9 +20,7 @@ export function renderOrderSummary() {
 
         const deliveryOption = findMatchingDeliveryOption(deliveryOptionsId);
 
-        const todaysDay = dayjs();
-
-        const delivaryDay = todaysDay.add(deliveryOption.deliveryDays,'days').format('dddd, MMMM D');
+        const delivaryDay = calculateDelivaryDate(deliveryOption);
 
         cartSummeryHTML += `
         <div class="cart-item-container js-cart-item-container-id-${productId}" >
@@ -75,13 +73,11 @@ export function renderOrderSummary() {
 
         let deliveryHTML = '';
 
-        const todaysDay = dayjs();
-
         deliveryOptions.forEach(deliveryOption => {
 
             const delivaryPrice = (deliveryOption.priceCents === 0) ? 'FREE' : `$${formatcurrency(deliveryOption.priceCents)}` ;
 
-            const delivaryDay = todaysDay.add(deliveryOption.deliveryDays,'days').format('dddd, MMMM D');
+            const delivaryDay = calculateDelivaryDate(deliveryOption)
 
             const isChecked = (deliveryOption.id === cartItem.deliveryOptionsId) 
             
@@ -101,12 +97,6 @@ export function renderOrderSummary() {
         return deliveryHTML;
     }
 
-    function setCheckOutComponent(){
-
-        document.querySelector('.js-checkout-quantity').innerHTML = `${findCartQuantity()} items`
-
-    }
-
     function handleSaveButton(button){
 
         const { productId } = button.dataset;
@@ -117,11 +107,13 @@ export function renderOrderSummary() {
                 
             updateQuantity(productId, +newQuantity);
             
-            document.querySelector(`.js-quantity-label-${productId}`).innerHTML = +newQuantity;
-
             document.querySelector(`.js-cart-item-container-id-${productId}`).classList.remove('is-editing-quantity');
 
-            setCheckOutComponent();
+            renderOrderSummary();
+
+            renderPaymentSummary();
+
+            renderCheckoutHeader();
 
             return;
         }
@@ -132,7 +124,7 @@ export function renderOrderSummary() {
 
     }
 
-    setCheckOutComponent();
+    renderCheckoutHeader();
 
     document.querySelector('.js-order-summary').innerHTML = cartSummeryHTML;
 
@@ -144,9 +136,9 @@ export function renderOrderSummary() {
 
             removeItemsfromCart(productId);
             
-            setCheckOutComponent();
+            renderCheckoutHeader();
 
-            document.querySelector(`.js-cart-item-container-id-${productId}`).remove();
+            renderOrderSummary();
 
             renderPaymentSummary();
 

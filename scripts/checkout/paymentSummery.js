@@ -1,4 +1,4 @@
-import { cart } from '../../data/cart.js'
+import { cart , findCartQuantity } from '../../data/cart.js'
 import { findMatchingProduct , findMatchingDeliveryOption } from '../utils/findMatching.js';
 import { formatcurrency } from '../utils/Money.js';
 
@@ -28,7 +28,7 @@ export function renderPaymentSummary(){
         </div>
 
         <div class="payment-summary-row">
-        <div>Items (3):</div>
+        <div>Items (${findCartQuantity()}):</div>
         <div class="payment-summary-money">$${formatcurrency(productPriceCents)}</div>
         </div>
 
