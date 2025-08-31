@@ -3,15 +3,15 @@ import { findMatchingItem } from "../scripts/utils/findMatching.js";
 class Cart {
 
     cartItems;
-    localLable;
+    #localLable;
 
     constructor(localLable) {
-        this.localLable = localLable;
-        this.loadFromLocalStorage();
+        this.#localLable = localLable;
+        this.#loadFromLocalStorage();
     }
 
-    loadFromLocalStorage() {
-            this.cartItems = JSON.parse(localStorage.getItem(this.localLable)) || [{
+    #loadFromLocalStorage() {
+            this.cartItems = JSON.parse(localStorage.getItem(this.#localLable)) || [{
             productId : 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
             quantity : 3,
             deliveryOptionsId : '1'
@@ -24,7 +24,7 @@ class Cart {
         }
 
         addToLocalStorage() {
-            localStorage.setItem(this.localLable, JSON.stringify(this.cartItems))
+            localStorage.setItem(this.#localLable, JSON.stringify(this.cartItems))
         }
 
         findCartQuantity(){
