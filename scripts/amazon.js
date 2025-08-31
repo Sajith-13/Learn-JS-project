@@ -47,6 +47,8 @@ products.forEach(element => {
             </select>
           </div>
 
+          ${element.extraInfoHTML()}
+
           <div class="product-spacer"></div>
 
           <div class="added-to-cart js-Added-Popup-${id}">
