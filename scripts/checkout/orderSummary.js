@@ -16,7 +16,7 @@ export function renderOrderSummary() {
 
         const matchingProduct = findMatchingProduct(productId);
 
-        const { image , name , priceCents } = matchingProduct;
+        const { image , name } = matchingProduct;
 
         const deliveryOption = findMatchingDeliveryOption(deliveryOptionsId);
 
@@ -37,7 +37,7 @@ export function renderOrderSummary() {
                     ${name}
                 </div>
                 <div class="product-price">
-                    ${formatcurrency(priceCents)}
+                    ${matchingProduct.getPrice()}
                 </div>
                 <div class="product-quantity">
                     <span>

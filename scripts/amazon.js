@@ -7,7 +7,7 @@ let productsHTML = '';
 let cartQuantity = findCartQuantity();
 
 products.forEach(element => {
-    const {name , image, rating, priceCents, id} = element;
+    const {name , image, rating , id} = element;
 
     productsHTML +=  `
         <div class="product-container">
@@ -22,14 +22,14 @@ products.forEach(element => {
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${(rating.stars)*10}.png">
+              src="${element.getStar()}">
             <div class="product-rating-count link-primary">
               ${rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            $${formatcurrency(priceCents)}
+            ${element.getPrice()}
           </div>
 
           <div class="product-quantity-container">
