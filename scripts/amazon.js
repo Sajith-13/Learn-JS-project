@@ -1,7 +1,11 @@
 import { cart , addItemsToCart , findCartQuantity } from '../data/cart.js';
-import { products , loadProducts } from '../data/products.js';
+import { products , loadProducts , loadProductsFetch } from '../data/products.js';
 
-loadProducts(renderProductGrid);
+loadProductsFetch().then(() =>{
+  renderProductGrid();
+});
+
+//loadProducts(renderProductGrid);
 
 function renderProductGrid(){
   let productsHTML = '';
